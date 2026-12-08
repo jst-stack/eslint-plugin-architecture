@@ -68,5 +68,10 @@
 		"fsd",
 		"jst",
 		"react"
-	]
+	],
+	"overrides": {
+		"cross-spawn": "^7.1.2",
+		"minimatch@^11.0.0": "^11.0.10"
+	},
+	"packageManager": "npm@11.6.2"
 }
