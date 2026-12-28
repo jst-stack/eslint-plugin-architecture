@@ -1,0 +1,16 @@
+{
+	"check": "ssr",
+	"description": "A server-rendered page that touches document fails.",
+	"policy": {
+		"contracts": {
+			"ssr": {
+				"enabled": true
+			}
+		}
+	},
+	"files": {
+		"src/server/page.server.tsx": "export function Home() { return document.title }\n"
+	},
+	"expect": "fail",
+	"match": "document"
+}

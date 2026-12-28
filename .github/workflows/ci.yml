@@ -39,6 +39,8 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
       - run: npm install --no-save --ignore-scripts eslint@${{ matrix.eslint }} @eslint/js@${{ matrix.eslint }}
+      - run: npm run test:fixtures
+      - run: npm run check:policy
       - run: npm run check
 
   runtime-compat:
@@ -64,6 +66,8 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
       - run: npm install --no-save --ignore-scripts eslint@${{ matrix.eslint }} @eslint/js@${{ matrix.eslint }}
+      - run: npm run test:fixtures
+      - run: npm run check:policy
       - run: npm run check
 
   release-metadata:

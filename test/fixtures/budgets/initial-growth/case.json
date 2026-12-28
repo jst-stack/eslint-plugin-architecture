@@ -1,0 +1,20 @@
+{
+	"check": "budgets",
+	"description": "Initial JavaScript that grows past the limit fails.",
+	"policy": {
+		"performance": {
+			"budgets": {
+				"limits": {
+					"initialJs": {
+						"value": 10
+					}
+				}
+			}
+		}
+	},
+	"files": {
+		"build/client/assets/app.js": "export const value = 'budget-growth-fixture'\n"
+	},
+	"expect": "fail",
+	"match": "JavaScript gzip budget exceeded"
+}

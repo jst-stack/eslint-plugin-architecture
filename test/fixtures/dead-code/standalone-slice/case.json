@@ -1,0 +1,8 @@
+{
+	"check": "dead-code",
+	"description": "A slice marked standalone is allowed to stay unwired.",
+	"files": {
+		"src/features/readingList/readingList.entry.tsx": "export function ReadingListEntry() { return null }\n// jst-standalone\n"
+	},
+	"expect": "pass"
+}

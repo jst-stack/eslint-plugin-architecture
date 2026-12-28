@@ -1,0 +1,10 @@
+{
+	"check": "artifact",
+	"description": "A source map in the deploy artifact fails without an opt-in.",
+	"files": {
+		"build/client/assets/app.js": "export const value = 1\n",
+		"build/client/assets/app.js.map": "{}"
+	},
+	"expect": "fail",
+	"match": "source map"
+}

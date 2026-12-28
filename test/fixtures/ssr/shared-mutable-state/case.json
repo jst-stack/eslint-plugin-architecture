@@ -1,0 +1,16 @@
+{
+	"check": "ssr",
+	"description": "Module-level mutable shared state fails.",
+	"policy": {
+		"contracts": {
+			"ssr": {
+				"enabled": true
+			}
+		}
+	},
+	"files": {
+		"src/shared/lib/cache.lib.ts": "export let cached = 0\n"
+	},
+	"expect": "fail",
+	"match": "mutable"
+}

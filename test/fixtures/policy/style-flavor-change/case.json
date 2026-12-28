@@ -1,0 +1,15 @@
+{
+	"check": "consistency",
+	"description": "A consumer that hardcodes the default style module extension contradicts the loaded policy.",
+	"policy": {
+		"styles": {
+			"moduleExtension": "scss"
+		}
+	},
+	"files": {
+		"jst.config.ts": "export default { styles: { moduleExtension: 'scss' } }\n",
+		"src/configs/loadPolicy.config.mjs": "export const styles = { moduleExtension: 'css' }\n"
+	},
+	"expect": "fail",
+	"match": "styles.moduleExtension"
+}

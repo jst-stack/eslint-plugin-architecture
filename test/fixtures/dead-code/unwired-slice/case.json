@@ -1,0 +1,10 @@
+{
+	"check": "dead-code",
+	"description": "A generated slice whose files are not wired into the application is reported.",
+	"files": {
+		"src/features/readingList/readingList.entry.tsx": "export function ReadingListEntry() { return null }\n",
+		"src/features/readingList/readingList.store.ts": "export class ReadingListStore {}\n"
+	},
+	"expect": "fail",
+	"match": "never imported"
+}

@@ -1,0 +1,10 @@
+{
+	"check": "dead-code",
+	"description": "An exported function with no consumer is reported.",
+	"files": {
+		"src/shared/lib/value.lib.ts": "export function used() { return 1 }\n\nexport function orphan() { return 2 }\n",
+		"src/shared/lib/entry.public.ts": "import { used } from './value.lib'\n\nexport const value = used()\n"
+	},
+	"expect": "fail",
+	"match": "Exported symbol"
+}

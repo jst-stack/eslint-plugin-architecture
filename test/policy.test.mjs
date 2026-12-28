@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { test } from 'node:test'
 import { loadPolicy } from '../src/configs/loadPolicy.config.mjs'
-import plugin, { defineArchitecture } from '../src/index.mjs'
+import plugin, { checkSsrIsolation, defineArchitecture } from '../src/index.mjs'
 import policySchema from '../schema/jst-policy.schema.json' with { type: 'json' }
 
 test('normalizes, validates, and deeply freezes project policy', () => {
@@ -110,5 +110,47 @@ test('preserves valid public API budgets and freezes every result', () => {
 		assert.equal(policy.limits.maxPublicApiExports, index)
 		assert.equal(Object.isFrozen(policy), true)
 		assert.equal(Object.isFrozen(policy.limits), true)
+	}
+})
+
+test('rejects relaxed e2e thresholds without a recorded decision', () => {
+	assert.throws(
+		() => defineArchitecture({ e2e: { maxSkipRatio: 0.25 } }),
+		/e2e\.threshold-monotonic/u,
+	)
+	assert.throws(
+		() => defineArchitecture({ e2e: { minExecutedSmoke: 3 } }),
+		/e2e\.threshold-monotonic/u,
+	)
+	const recorded = defineArchitecture({ e2e: { decision: 'docs/decisions/0002-e2e.md', maxSkipRatio: 0.25 } })
+	assert.equal(recorded.e2e.maxSkipRatio, 0.25)
+})
+
+test('accepts tightened e2e thresholds and a disabled optional profile', () => {
+	const policy = defineArchitecture({ e2e: { maxSkipRatio: 0.05, minExecutedSmoke: 7, profiles: { live: { enabled: true } } } })
+	assert.equal(policy.e2e.minExecutedSmoke, 7)
+	assert.equal(policy.e2e.profiles.live.enabled, true)
+	assert.throws(
+		() => defineArchitecture({ e2e: { profiles: { smoke: { enabled: false } } } }),
+		/smoke cannot be disabled/u,
+	)
+})
+
+test('gates the SSR isolation check on contracts.ssr.enabled', async () => {
+	const root = await mkdtemp(resolve(tmpdir(), 'jst-ssr-'))
+	try {
+		const { mkdir } = await import('node:fs/promises')
+		await mkdir(resolve(root, 'src/server'), { recursive: true })
+		await writeFile(resolve(root, 'src/server/page.server.tsx'), 'export const read = () => document.title')
+		assert.equal(plugin.defaultPolicy.contracts.ssr.enabled, false)
+		const disabled = await checkSsrIsolation(root, plugin.defaultPolicy)
+		assert.equal(disabled.enabled, false)
+		assert.deepEqual(disabled.findings, [])
+		const enabledPolicy = defineArchitecture({ contracts: { ssr: { enabled: true } } })
+		assert.equal(enabledPolicy.contracts.ssr.enabled, true)
+		await assert.rejects(() => checkSsrIsolation(root, enabledPolicy), /browser global/u)
+	}
+	finally {
+		await rm(root, { force: true, recursive: true })
 	}
 })

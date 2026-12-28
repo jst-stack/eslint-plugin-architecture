@@ -1,0 +1,68 @@
+[
+  {
+    "rule": "effects-at-boundary",
+    "outcome": "error",
+    "filename": "src/entities/order/model/order.model.ts",
+    "input": "export const open = () => new WebSocket('wss://example.test')"
+  },
+  {
+    "rule": "effects-at-boundary",
+    "outcome": "error",
+    "filename": "src/entities/order/model/order.model.ts",
+    "input": "export const load = () => fetch('/orders')"
+  },
+  {
+    "rule": "effects-at-boundary",
+    "outcome": "allowed",
+    "filename": "src/entities/order/repository/order.repository.ts",
+    "input": "export const load = () => fetch('/orders')"
+  },
+  {
+    "rule": "effects-at-boundary",
+    "outcome": "allowed",
+    "filename": "src/app/container/container.composition.ts",
+    "input": "export const load = () => fetch('/orders')"
+  },
+  {
+    "rule": "effects-at-boundary",
+    "outcome": "error",
+    "filename": "src/features/checkout/model/checkout.model.ts",
+    "input": "export const open = () => URL.createObjectURL(new Blob())"
+  },
+  {
+    "rule": "effect-lifecycle",
+    "outcome": "error",
+    "filename": "src/features/checkout/model/checkout.model.ts",
+    "input": "export function open() {\n\tconst url = URL.createObjectURL(new Blob())\n\treturn url\n}"
+  },
+  {
+    "rule": "effect-lifecycle",
+    "outcome": "allowed",
+    "filename": "src/features/checkout/model/checkout.model.ts",
+    "input": "export function open() {\n\tconst url = URL.createObjectURL(new Blob())\n\ttry {\n\t\treturn url\n\t} finally {\n\t\tURL.revokeObjectURL(url)\n\t}\n}"
+  },
+  {
+    "rule": "effect-lifecycle",
+    "outcome": "error",
+    "filename": "src/features/checkout/model/checkout.model.ts",
+    "input": "export function open() {\n\tconst id = setInterval(() => {}, 10)\n\tif (id) {\n\t\tclearInterval(id)\n\t}\n}"
+  },
+  {
+    "rule": "effect-lifecycle",
+    "outcome": "error",
+    "filename": "src/features/checkout/model/checkout.model.ts",
+    "input": "export function open() {\n\tconst id = setInterval(() => {}, 10)\n\treturn () => {}\n}"
+  },
+  {
+    "rule": "effect-lifecycle",
+    "outcome": "allowed",
+    "filename": "src/features/checkout/model/checkout.model.ts",
+    "input": "export function open() {\n\tconst id = setInterval(() => {}, 10)\n\treturn () => clearInterval(id)\n}"
+  },
+  {
+    "rule": "effect-lifecycle",
+    "outcome": "error",
+    "filename": "src/features/checkout/model/checkout.model.ts",
+    "input": "export function open(target) {\n\ttarget.addEventListener('click', () => {})\n\twindow.setTimeout(() => clearInterval(1), 1)\n}"
+  }
+]

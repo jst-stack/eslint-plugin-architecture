@@ -29,9 +29,15 @@
       "properties": {
         "layers": {
           "type": "object",
-          "additionalProperties": { "type": "string", "minLength": 1 }
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
         },
-        "testDirectory": { "type": "string", "minLength": 1 }
+        "testDirectory": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "limits": {
@@ -45,6 +51,18 @@
     },
     "ui": {
       "$ref": "#/$defs/ui"
+    },
+    "compositionRoot": {
+      "$ref": "#/$defs/compositionRoot"
+    },
+    "contracts": {
+      "$ref": "#/$defs/contracts"
+    },
+    "e2e": {
+      "$ref": "#/$defs/e2e"
+    },
+    "sourceMaps": {
+      "$ref": "#/$defs/sourceMaps"
     }
   },
   "$defs": {
@@ -52,72 +70,146 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "containerFiles": { "$ref": "#/$defs/stringArray" },
-        "decisionDirectory": { "type": "string", "minLength": 1 },
-        "packageRoots": { "$ref": "#/$defs/stringArray" },
-        "providerGlobs": { "$ref": "#/$defs/stringArray" },
-        "requiredDecisionHeadings": { "$ref": "#/$defs/stringArray" },
-        "requiredDependencies": { "$ref": "#/$defs/stringArray" },
-        "serviceLocatorOwners": { "$ref": "#/$defs/stringArray" }
+        "containerFiles": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "decisionDirectory": {
+          "type": "string",
+          "minLength": 1
+        },
+        "packageRoots": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "providerGlobs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "requiredDecisionHeadings": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "requiredDependencies": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "serviceLocatorOwners": {
+          "$ref": "#/$defs/stringArray"
+        }
       }
     },
     "effects": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "constructors": { "$ref": "#/$defs/stringArray" },
-        "globals": { "$ref": "#/$defs/stringArray" },
-        "packages": { "$ref": "#/$defs/stringArray" }
+        "constructors": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "globals": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "packages": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "catalog": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/effectCatalogEntry"
+          }
+        }
       }
     },
     "exception": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["files", "reason", "rules"],
+      "required": [
+        "files",
+        "reason",
+        "rules"
+      ],
       "properties": {
-        "expires": { "type": "string", "format": "date" },
-        "files": { "$ref": "#/$defs/nonEmptyStringArray" },
-        "owner": { "type": "string" },
-        "reason": { "type": "string", "minLength": 1 },
-        "rules": { "$ref": "#/$defs/nonEmptyStringArray" }
+        "expires": {
+          "type": "string",
+          "format": "date"
+        },
+        "files": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rules": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        }
       }
     },
     "files": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "frameworkFiles": { "$ref": "#/$defs/stringArray" },
+        "frameworkFiles": {
+          "$ref": "#/$defs/stringArray"
+        },
         "roleDirectories": {
           "type": "object",
-          "additionalProperties": { "type": ["string", "null"] }
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
         },
-        "roles": { "$ref": "#/$defs/stringArray" },
+        "roles": {
+          "$ref": "#/$defs/stringArray"
+        },
         "sliceDirectories": {
           "type": "object",
-          "additionalProperties": { "$ref": "#/$defs/stringArray" }
+          "additionalProperties": {
+            "$ref": "#/$defs/stringArray"
+          }
         },
-        "testSuffixes": { "$ref": "#/$defs/stringArray" }
+        "testSuffixes": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "entrySuffixes": {
+          "$ref": "#/$defs/stringArray"
+        }
       }
     },
     "imports": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "alias": { "type": "string", "minLength": 1 },
+        "alias": {
+          "type": "string",
+          "minLength": 1
+        },
         "layers": {
           "type": "object",
-          "additionalProperties": { "$ref": "#/$defs/stringArray" }
+          "additionalProperties": {
+            "$ref": "#/$defs/stringArray"
+          }
         },
-        "publicApiSuffix": { "type": "string", "minLength": 1 },
-        "slicedLayers": { "$ref": "#/$defs/stringArray" },
-        "statePackages": { "$ref": "#/$defs/stringArray" }
+        "publicApiSuffix": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slicedLayers": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "statePackages": {
+          "$ref": "#/$defs/stringArray"
+        }
       }
     },
     "limits": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "maxPublicApiExports": { "$ref": "#/$defs/positiveInteger" }
+        "maxPublicApiExports": {
+          "$ref": "#/$defs/positiveInteger"
+        }
       }
     },
     "performance": {
@@ -128,9 +220,25 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "gzipCssBytes": { "$ref": "#/$defs/positiveInteger" },
-            "gzipJavaScriptBytes": { "$ref": "#/$defs/positiveInteger" },
-            "unexpectedChunks": { "$ref": "#/$defs/stringArray" }
+            "gzipCssBytes": {
+              "$ref": "#/$defs/positiveInteger"
+            },
+            "gzipJavaScriptBytes": {
+              "$ref": "#/$defs/positiveInteger"
+            },
+            "unexpectedChunks": {
+              "$ref": "#/$defs/stringArray"
+            },
+            "baselineFile": {
+              "type": "string",
+              "minLength": 1
+            },
+            "limits": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/budgetLimit"
+              }
+            }
           }
         }
       }
@@ -139,16 +247,27 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "globalFiles": { "$ref": "#/$defs/stringArray" },
-        "moduleExtension": { "enum": ["css", "scss"] }
+        "globalFiles": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "moduleExtension": {
+          "enum": [
+            "css",
+            "scss"
+          ]
+        }
       }
     },
     "ui": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "forbiddenImportPatterns": { "$ref": "#/$defs/stringArray" },
-        "statePackages": { "$ref": "#/$defs/stringArray" }
+        "forbiddenImportPatterns": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "statePackages": {
+          "$ref": "#/$defs/stringArray"
+        }
       }
     },
     "positiveInteger": {
@@ -157,14 +276,197 @@
     },
     "stringArray": {
       "type": "array",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "uniqueItems": true
     },
     "nonEmptyStringArray": {
       "type": "array",
       "minItems": 1,
-      "items": { "type": "string", "minLength": 1 },
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
       "uniqueItems": true
+    },
+    "compositionRoot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "files": {
+          "$ref": "#/$defs/stringArray"
+        }
+      }
+    },
+    "contracts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "accessibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "const": true
+            },
+            "scope": {
+              "type": "string"
+            }
+          }
+        },
+        "dataBoundary": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "const": true
+            },
+            "mapperSuffix": {
+              "type": "string"
+            },
+            "schemaImport": {
+              "type": "string"
+            }
+          }
+        },
+        "featureEntry": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "const": true
+            },
+            "forbiddenModules": {
+              "$ref": "#/$defs/stringArray"
+            }
+          }
+        },
+        "suppressions": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "const": true
+            },
+            "file": {
+              "type": "string"
+            }
+          }
+        },
+        "ssr": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "e2e": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "maxSkipRatio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minExecutedSmoke": {
+          "$ref": "#/$defs/positiveInteger"
+        },
+        "profiles": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sourceMaps": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "defaultEnabled": {
+          "type": "boolean"
+        },
+        "optInEnv": {
+          "type": "string"
+        }
+      }
+    },
+    "effectCatalogEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "kind",
+        "allowedRoles"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "constructor",
+            "global",
+            "method"
+          ]
+        },
+        "object": {
+          "type": "string"
+        },
+        "acquisition": {
+          "type": "string"
+        },
+        "release": {
+          "type": "string"
+        },
+        "allowedRoles": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        }
+      }
+    },
+    "budgetLimit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "decision": {
+          "type": "string"
+        },
+        "decisionOwner": {
+          "type": "string"
+        },
+        "decisionReason": {
+          "type": "string"
+        },
+        "decisionReviewDate": {
+          "type": "string"
+        }
+      }
     }
   }
 }

@@ -12,7 +12,7 @@ const cli = resolve('bin/jst-lint.mjs')
 test('keeps diagnostic codes unique and metadata mandatory', () => {
 	assert.equal(new Set(diagnosticCodes).size, diagnosticCodes.length)
 	const value = diagnostic('styles.module-name', 'reason', 'repair')
-	assert.deepEqual(Object.keys(value).sort(), ['code', 'docsUrl', 'message', 'repair'])
+	assert.deepEqual(Object.keys(value).sort(), ['code', 'docsUrl', 'hint', 'id', 'message', 'repair', 'severity'])
 	assert.throws(() => diagnostic('unknown.code', 'reason', 'repair'), /Unknown diagnostic code/u)
 })
 

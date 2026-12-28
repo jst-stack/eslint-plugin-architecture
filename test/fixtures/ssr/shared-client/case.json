@@ -1,0 +1,16 @@
+{
+	"check": "ssr",
+	"description": "A shared module that reads a browser global on the server fails.",
+	"policy": {
+		"contracts": {
+			"ssr": {
+				"enabled": true
+			}
+		}
+	},
+	"files": {
+		"src/server/session.server.ts": "export const token = window.localStorage.getItem('token')\n"
+	},
+	"expect": "fail",
+	"match": "window"
+}

@@ -1,0 +1,16 @@
+{
+	"check": "ssr",
+	"description": "A shared cache singleton shared across requests fails.",
+	"policy": {
+		"contracts": {
+			"ssr": {
+				"enabled": true
+			}
+		}
+	},
+	"files": {
+		"src/shared/cache.container.ts": "export const cache = new Map()\n"
+	},
+	"expect": "fail",
+	"match": "Container module"
+}

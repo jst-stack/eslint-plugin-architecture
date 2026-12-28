@@ -1,0 +1,10 @@
+{
+	"check": "consistency",
+	"description": "A consumer that repeats a default alias literal is reported.",
+	"files": {
+		"jst.config.ts": "export default {}\n",
+		"src/shared/lib/policy.lib.ts": "export const options = { alias: '@/' }\n"
+	},
+	"expect": "fail",
+	"match": "hardcodes imports.alias"
+}

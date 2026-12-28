@@ -1,0 +1,50 @@
+[
+	{
+		"rule": "file-contract",
+		"outcome": "allowed",
+		"filename": "src/shared/lib/value.lib.ts",
+		"input": "export const value = 1"
+	},
+	{
+		"rule": "file-contract",
+		"outcome": "error",
+		"filename": "src/shared/lib/value.spec.ts",
+		"input": "export const value = 1"
+	},
+	{
+		"rule": "file-contract",
+		"outcome": "allowed",
+		"filename": "src/entities/order/model/order.model.ts",
+		"input": "export const initialJs = 250000"
+	},
+	{
+		"rule": "import-contract",
+		"outcome": "error",
+		"filename": "src/pages/home/home.page.ts",
+		"input": "import { orderModel } from '@/entities/order/model/order.model'"
+	},
+	{
+		"rule": "file-contract",
+		"outcome": "allowed",
+		"filename": "src/widgets/banner/banner.entry.tsx",
+		"input": "export const Banner = () => null"
+	},
+	{
+		"rule": "file-contract",
+		"outcome": "allowed",
+		"filename": "src/widgets/banner/banner.entry.ts",
+		"input": "export const Banner = () => null"
+	},
+	{
+		"rule": "file-contract",
+		"outcome": "allowed",
+		"filename": "src/shared/lib/value.lib.ts",
+		"input": "export const value = 1"
+	},
+	{
+		"rule": "file-contract",
+		"outcome": "allowed",
+		"filename": "src/shared/lib/root.lib.ts",
+		"input": "export const root = true"
+	}
+]

@@ -1,0 +1,16 @@
+{
+	"check": "ssr",
+	"description": "A shared module that exports a module-level container fails.",
+	"policy": {
+		"contracts": {
+			"ssr": {
+				"enabled": true
+			}
+		}
+	},
+	"files": {
+		"src/server/container.ts": "export const container = new Container()\n"
+	},
+	"expect": "fail",
+	"match": "Container"
+}

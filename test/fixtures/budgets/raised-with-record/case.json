@@ -1,0 +1,35 @@
+{
+	"check": "budgets",
+	"description": "Raising a limit with an owner, reason, review date, and decision file passes.",
+	"policy": {
+		"performance": {
+			"budgets": {
+				"limits": {
+					"initialJs": {
+						"value": 200000,
+						"decision": "0001-budget.md",
+						"decisionOwner": "platform",
+						"decisionReason": "Accepted initial payload.",
+						"decisionReviewDate": "2027-01-31"
+					}
+				}
+			}
+		}
+	},
+	"previousPolicy": {
+		"performance": {
+			"budgets": {
+				"limits": {
+					"initialJs": {
+						"value": 100000
+					}
+				}
+			}
+		}
+	},
+	"files": {
+		"build/client/assets/app.js": "export const value = 1\n",
+		"docs/decisions/0001-budget.md": "# 0001 Budget\n\nowner: platform\nreason: Accepted initial payload.\nreview date: 2027-01-31\n"
+	},
+	"expect": "pass"
+}

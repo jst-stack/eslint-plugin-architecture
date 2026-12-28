@@ -1,0 +1,31 @@
+{
+	"check": "budgets",
+	"description": "Raising a limit against the committed previous policy without a decision record fails.",
+	"policy": {
+		"performance": {
+			"budgets": {
+				"limits": {
+					"initialJs": {
+						"value": 200000
+					}
+				}
+			}
+		}
+	},
+	"previousPolicy": {
+		"performance": {
+			"budgets": {
+				"limits": {
+					"initialJs": {
+						"value": 100000
+					}
+				}
+			}
+		}
+	},
+	"files": {
+		"build/client/assets/app.js": "export const value = 1\n"
+	},
+	"expect": "fail",
+	"match": "decision"
+}

@@ -1,0 +1,120 @@
+{
+	"families": [
+		{
+			"name": "budgets",
+			"rules": [],
+			"checks": [
+				"budgets"
+			],
+			"requirements": [
+				"FR-023",
+				"FR-024",
+				"FR-025",
+				"FR-048",
+				"FR-049"
+			]
+		},
+		{
+			"name": "data-boundary",
+			"rules": [
+				"dto-contract",
+				"transport-boundary"
+			],
+			"requirements": [
+				"FR-001",
+				"FR-002",
+				"FR-040"
+			]
+		},
+		{
+			"name": "dead-code",
+			"rules": [],
+			"checks": [
+				"dead-code"
+			],
+			"requirements": [
+				"FR-021",
+				"FR-022"
+			]
+		},
+		{
+			"name": "effects",
+			"rules": [
+				"effect-lifecycle",
+				"effects-at-boundary"
+			],
+			"requirements": [
+				"FR-004",
+				"FR-005",
+				"FR-006",
+				"FR-041",
+				"FR-042"
+			]
+		},
+		{
+			"name": "feature-entry",
+			"rules": [
+				"file-contract",
+				"import-contract"
+			],
+			"requirements": [
+				"FR-008",
+				"FR-009",
+				"FR-010",
+				"FR-043",
+				"FR-044"
+			]
+		},
+		{
+			"name": "legacy-rules",
+			"rules": [
+				"disable-directive",
+				"file-contract",
+				"import-contract",
+				"ui-contract"
+			],
+			"requirements": [
+				"FR-039"
+			]
+		},
+		{
+			"name": "policy",
+			"rules": [
+				"file-contract",
+				"import-contract"
+			],
+			"checks": [
+				"consistency"
+			],
+			"requirements": [
+				"FR-031"
+			]
+		},
+		{
+			"name": "source-maps",
+			"rules": [],
+			"checks": [
+				"artifact"
+			],
+			"requirements": [
+				"FR-014",
+				"FR-015",
+				"FR-016"
+			]
+		},
+		{
+			"name": "ssr",
+			"rules": [
+				"effects-at-boundary",
+				"import-contract"
+			],
+			"checks": [
+				"ssr"
+			],
+			"requirements": [
+				"FR-028",
+				"FR-029"
+			]
+		}
+	]
+}

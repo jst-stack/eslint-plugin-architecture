@@ -1,0 +1,15 @@
+{
+	"check": "ssr",
+	"description": "A per-request container built inside a factory passes.",
+	"policy": {
+		"contracts": {
+			"ssr": {
+				"enabled": true
+			}
+		}
+	},
+	"files": {
+		"src/shared/lib/container.lib.ts": "export const createRequestContainer = () => createContainer()\n"
+	},
+	"expect": "pass"
+}

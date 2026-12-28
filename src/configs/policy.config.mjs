@@ -1,3 +1,8 @@
+import { deriveEffectSets, effectCatalog } from '../lib/effectCatalog.lib.mjs'
+
+const derivedEffects = deriveEffectSets(effectCatalog)
+const limit = value => ({ decision: null, decisionOwner: null, decisionReason: null, decisionReviewDate: null, value })
+
 const defaults = {
 	architecture: {
 		containerFiles: ['src/app/container/container.composition.ts', 'src/app/container/container.ts'],
@@ -13,13 +18,42 @@ const defaults = {
 		requiredDependencies: ['@needle-di/core'],
 		serviceLocatorOwners: ['app', 'pages'],
 	},
+	compositionRoot: {
+		files: [
+			'src/app/container/container.composition.ts',
+			'src/app/container/container.ts',
+			'src/entry.client.tsx',
+			'src/entry.server.tsx',
+			'src/root.tsx',
+		],
+	},
+	contracts: {
+		accessibility: { enabled: true, scope: 'modal-dialog' },
+		dataBoundary: { enabled: true, mapperSuffix: '.mapper', schemaImport: 'zod' },
+		featureEntry: { enabled: true, forbiddenModules: ['@/shared/api', '@/shared/cache'] },
+		suppressions: { enabled: true, file: 'jst-exceptions.json' },
+		ssr: { enabled: false },
+	},
+	e2e: {
+		decision: null,
+		maxSkipRatio: 0.1,
+		minExecutedSmoke: 5,
+		profiles: {
+			authenticated: { enabled: false },
+			integration: { enabled: false },
+			live: { enabled: false },
+			smoke: { enabled: true },
+		},
+	},
 	effects: {
-		constructors: ['BroadcastChannel', 'EventSource', 'WebSocket', 'Worker'],
-		globals: ['caches', 'firebase', 'indexedDB', 'localStorage', 'sessionStorage', 'supabase'],
+		catalog: effectCatalog,
+		constructors: derivedEffects.constructors,
+		globals: derivedEffects.globals,
 		packages: ['@apollo/client', '@firebase/', '@supabase/', 'axios', 'firebase', 'graphql-request', 'ky', 'urql', 'wretch'],
 	},
 	exceptions: [],
 	files: {
+		entrySuffixes: ['.entry.ts', '.entry.tsx'],
 		frameworkFiles: ['src/entry.client.tsx', 'src/entry.server.tsx', 'src/root.tsx', 'src/routes.ts', 'src/vite-env.d.ts'],
 		roleDirectories: {
 			action: 'model',
@@ -30,6 +64,7 @@ const defaults = {
 			entry: null,
 			gateway: 'repository',
 			injector: null,
+			invalidate: 'model',
 			mapper: 'model',
 			model: 'model',
 			handler: 'repository',
@@ -59,6 +94,7 @@ const defaults = {
 			'handler',
 			'hook',
 			'injector',
+			'invalidate',
 			'lib',
 			'mapper',
 			'model',
@@ -106,8 +142,22 @@ const defaults = {
 	},
 	limits: { maxPublicApiExports: 30 },
 	performance: {
-		budgets: { gzipCssBytes: 50_000, gzipJavaScriptBytes: 250_000, unexpectedChunks: [] },
+		budgets: {
+			baselineFile: '.jst/budgets.baseline.json',
+			gzipCssBytes: 50_000,
+			gzipJavaScriptBytes: 250_000,
+			limits: {
+				initialCss: limit(50_000),
+				initialJs: limit(250_000),
+				largestChunk: limit(150_000),
+				perRoute: limit(120_000),
+				total: limit(420_000),
+				vendorShare: limit(0.5),
+			},
+			unexpectedChunks: [],
+		},
 	},
+	sourceMaps: { defaultEnabled: false, optInEnv: 'JST_SOURCEMAP' },
 	styles: { globalFiles: ['index.css'], moduleExtension: 'css' },
 	ui: {
 		forbiddenImportPatterns: ['{alias}app/**', '**/*.injector', '**/*.store', '**/data/**', '**/repository/**', '**/services/**'],
@@ -115,7 +165,7 @@ const defaults = {
 	},
 }
 
-const recordPaths = new Set(['files.roleDirectories', 'files.sliceDirectories', 'generator.layers', 'imports.layers'])
+import { assertPlainObject, deepFreeze, merge, validateOverrides, validatePolicy } from '../lib/policyValidation.lib.mjs'
 
 export function normalizePolicy(overrides) {
 	assertPlainObject(overrides, 'policy')
@@ -125,171 +175,3 @@ export function normalizePolicy(overrides) {
 	return deepFreeze(policy)
 }
 
-function validateOverrides(value, shape, path = '') {
-	for (const [key, entry] of Object.entries(value)) {
-		const entryPath = path ? `${path}.${key}` : key
-		if (!(key in shape) && !recordPaths.has(path)) {
-			throw new TypeError(`Unknown JST policy key: ${entryPath}`)
-		}
-		if (!(key in shape)) {
-			validateRecordEntry(entry, path, entryPath)
-			continue
-		}
-		validateValue(entry, shape[key], entryPath)
-	}
-}
-
-function validateRecordEntry(value, recordPath, path) {
-	if (recordPath === 'files.roleDirectories' || recordPath === 'generator.layers') {
-		if (value !== null && typeof value !== 'string') {
-			throw new TypeError(`${path} must be a string or null.`)
-		}
-		return
-	}
-	if (!Array.isArray(value) || value.some((item) => typeof item !== 'string')) {
-		throw new TypeError(`${path} must be an array of strings.`)
-	}
-}
-
-function validatePolicy(policy) {
-	validatePositiveIntegers(policy.limits, 'limits')
-	const { unexpectedChunks, ...sizeBudgets } = policy.performance.budgets
-	validatePositiveIntegers(sizeBudgets, 'performance.budgets')
-	if (!Array.isArray(unexpectedChunks) || unexpectedChunks.some((value) => typeof value !== 'string')) {
-		throw new TypeError('performance.budgets.unexpectedChunks must be an array of strings.')
-	}
-	if (!['css', 'scss'].includes(policy.styles.moduleExtension)) {
-		throw new TypeError('styles.moduleExtension must be css or scss.')
-	}
-	validateExceptionExpiry(policy.exceptions)
-	const layers = new Set(Object.keys(policy.imports.layers))
-	for (const layer of Object.values(policy.generator.layers)) {
-		if (!layers.has(layer)) {
-			throw new TypeError(`generator.layers contains unknown layer: ${layer}`)
-		}
-	}
-	for (const layer of policy.imports.slicedLayers) {
-		if (!layers.has(layer)) {
-			throw new TypeError(`imports.slicedLayers contains unknown layer: ${layer}`)
-		}
-	}
-	for (const [source, targets] of Object.entries(policy.imports.layers)) {
-		for (const target of targets) {
-			if (!layers.has(target)) {
-				throw new TypeError(`imports.layers.${source} contains unknown layer: ${target}`)
-			}
-		}
-	}
-}
-
-function validatePositiveIntegers(values, path) {
-	for (const [name, value] of Object.entries(values)) {
-		if (!Number.isInteger(value) || value < 1) {
-			throw new TypeError(`${path}.${name} must be a positive integer.`)
-		}
-	}
-}
-
-function validateExceptionExpiry(exceptions) {
-	const today = new Date().toISOString().slice(0, 10)
-	for (const exception of exceptions) {
-		if (exception.expires && exception.expires < today) {
-			throw new TypeError(`JST policy exception expired on ${exception.expires}: ${exception.reason}`)
-		}
-	}
-}
-
-function validateValue(value, expected, path) {
-	if (Array.isArray(expected)) {
-		if (path === 'exceptions') {
-			validateExceptions(value)
-			return
-		}
-		if (!Array.isArray(value) || value.some((item) => typeof item !== 'string')) {
-			throw new TypeError(`${path} must be an array of strings.`)
-		}
-		return
-	}
-	if (isPlainObject(expected)) {
-		assertPlainObject(value, path)
-		validateOverrides(value, expected, path)
-		return
-	}
-	if (expected === null) {
-		if (value !== null && typeof value !== 'string') {
-			throw new TypeError(`${path} must be a string or null.`)
-		}
-		return
-	}
-	if (typeof value !== typeof expected) {
-		throw new TypeError(`${path} must be ${typeof expected}.`)
-	}
-}
-
-function validateExceptions(value) {
-	if (!Array.isArray(value)) {
-		throw new TypeError('exceptions must be an array.')
-	}
-	const allowedKeys = new Set(['expires', 'files', 'owner', 'reason', 'rules'])
-	for (const [index, exception] of value.entries()) {
-		assertPlainObject(exception, `exceptions.${index}`)
-		for (const key of Object.keys(exception)) {
-			if (!allowedKeys.has(key)) {
-				throw new TypeError(`Unknown JST policy key: exceptions.${index}.${key}`)
-			}
-		}
-		validateStringArray(exception.files, `exceptions.${index}.files`)
-		validateStringArray(exception.rules, `exceptions.${index}.rules`)
-		if (typeof exception.reason !== 'string' || !exception.reason.trim()) {
-			throw new TypeError(`exceptions.${index}.reason is required.`)
-		}
-		if (exception.owner !== undefined && typeof exception.owner !== 'string') {
-			throw new TypeError(`exceptions.${index}.owner must be a string.`)
-		}
-		if (exception.expires !== undefined && !/^\d{4}-\d{2}-\d{2}$/u.test(exception.expires)) {
-			throw new TypeError(`exceptions.${index}.expires must use YYYY-MM-DD.`)
-		}
-	}
-}
-
-function validateStringArray(value, path) {
-	if (!Array.isArray(value) || !value.length || value.some((item) => typeof item !== 'string')) {
-		throw new TypeError(`${path} must be a non-empty array of strings.`)
-	}
-}
-
-function merge(base, overrides, path = '') {
-	const result = { ...base }
-	for (const [key, value] of Object.entries(overrides)) {
-		const entryPath = path ? `${path}.${key}` : key
-		if (isPlainObject(value) && isPlainObject(base[key])) {
-			result[key] = recordPaths.has(entryPath) ? { ...base[key], ...value } : merge(base[key], value, entryPath)
-		} else {
-			result[key] = value
-		}
-	}
-	return result
-}
-
-function deepFreeze(value) {
-	for (const entry of Object.values(value)) {
-		if (entry && typeof entry === 'object') {
-			deepFreeze(entry)
-		}
-	}
-	return Object.freeze(value)
-}
-
-function assertPlainObject(value, path) {
-	if (!isPlainObject(value)) {
-		throw new TypeError(`${path} must be an object.`)
-	}
-}
-
-function isPlainObject(value) {
-	if (value === null || typeof value !== 'object') {
-		return false
-	}
-	const prototype = Object.getPrototypeOf(value)
-	return prototype === Object.prototype || prototype === null
-}

@@ -1,0 +1,15 @@
+{
+	"check": "ssr",
+	"description": "With SSR disabled the check reports nothing.",
+	"policy": {
+		"contracts": {
+			"ssr": {
+				"enabled": false
+			}
+		}
+	},
+	"files": {
+		"src/shared/lib/session.lib.ts": "export const token = window.localStorage.getItem('token')\n"
+	},
+	"expect": "pass"
+}
