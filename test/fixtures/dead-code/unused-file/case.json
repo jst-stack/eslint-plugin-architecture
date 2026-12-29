@@ -1,0 +1,10 @@
+{
+	"check": "dead-code",
+	"description": "A generated slice module that nothing imports is reported as dead code.",
+	"files": {
+		"src/entities/order/model/order.model.ts": "export function createOrder() { return {} }\n",
+		"src/entities/order/model/order.mapper.ts": "export function mapOrder() { return {} }\n"
+	},
+	"expect": "fail",
+	"match": "never imported"
+}

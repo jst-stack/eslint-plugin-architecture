@@ -1,0 +1,10 @@
+{
+	"check": "dead-code",
+	"description": "An exported type with no consumer is reported.",
+	"files": {
+		"src/entities/order/model/order.model.ts": "export interface Order { id: string }\n",
+		"src/entities/order/order.public.ts": "export type { Order } from './model/order.model'\n"
+	},
+	"expect": "fail",
+	"match": "never imported"
+}

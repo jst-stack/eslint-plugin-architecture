@@ -13,10 +13,13 @@ export function createRecommendedConfig(plugin, overrides) {
 			plugins: { 'import-x': importPlugin, jst: plugin },
 			rules: {
 				'import-x/no-cycle': ['error', { ignoreExternal: true }],
+				'jst/dto-contract': ['error', policy.contracts],
+				'jst/effect-lifecycle': ['error', policy.effects],
 				'jst/effects-at-boundary': ['error', policy.effects],
 				'jst/disable-directive': 'error',
 				'jst/file-contract': ['error', policy.files],
 				'jst/import-contract': ['error', policy],
+				'jst/transport-boundary': ['error', policy.contracts],
 				'jst/ui-contract': ['error', policy.ui],
 			},
 		},
@@ -43,3 +46,4 @@ export function createRecommendedConfig(plugin, overrides) {
 		})),
 	]
 }
+

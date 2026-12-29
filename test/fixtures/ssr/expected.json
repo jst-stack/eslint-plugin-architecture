@@ -1,0 +1,26 @@
+[
+	{
+		"rule": "import-contract",
+		"outcome": "allowed",
+		"filename": "src/shared/lib/clock.clock.ts",
+		"input": "export const now = () => Date.now()"
+	},
+	{
+		"rule": "effects-at-boundary",
+		"outcome": "error",
+		"filename": "src/shared/lib/session.lib.ts",
+		"input": "export const read = () => window.localStorage.getItem('token')"
+	},
+	{
+		"rule": "import-contract",
+		"outcome": "error",
+		"filename": "src/features/checkout/checkout.entry.ts",
+		"input": "import { http } from '@/shared/api'"
+	},
+	{
+		"rule": "effects-at-boundary",
+		"outcome": "allowed",
+		"filename": "src/app/container/container.composition.ts",
+		"input": "export const build = () => createContainer({ perRequest: true })"
+	}
+]

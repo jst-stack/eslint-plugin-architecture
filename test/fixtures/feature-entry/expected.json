@@ -1,0 +1,44 @@
+[
+  {
+    "rule": "import-contract",
+    "outcome": "error",
+    "filename": "src/features/checkout/checkout.entry.ts",
+    "input": "import { http } from '@/shared/api'"
+  },
+  {
+    "rule": "import-contract",
+    "outcome": "error",
+    "filename": "src/features/checkout/checkout.entry.tsx",
+    "input": "import { cache } from '@/shared/cache/client'"
+  },
+  {
+    "rule": "import-contract",
+    "outcome": "error",
+    "filename": "src/features/checkout/checkout.entry.ts",
+    "input": "import { cartKeys } from '@/shared/cache/keys'"
+  },
+  {
+    "rule": "import-contract",
+    "outcome": "allowed",
+    "filename": "src/features/checkout/checkout.entry.ts",
+    "input": "import { invalidateCart } from '@/entities/cart/cart.public'"
+  },
+  {
+    "rule": "import-contract",
+    "outcome": "allowed",
+    "filename": "src/features/checkout/checkout.entry.ts",
+    "input": "import { checkoutViewModel } from './model/checkout.viewModel'"
+  },
+  {
+    "rule": "file-contract",
+    "outcome": "allowed",
+    "filename": "src/features/checkout/checkout.entry.tsx",
+    "input": "export const value = 1"
+  },
+  {
+    "rule": "file-contract",
+    "outcome": "allowed",
+    "filename": "src/features/checkout/checkout.entry.ts",
+    "input": "export const value = 1"
+  }
+]

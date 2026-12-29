@@ -1,0 +1,17 @@
+{
+	"check": "consistency",
+	"description": "A consumer that hardcodes the default test suffix contradicts the loaded policy.",
+	"policy": {
+		"files": {
+			"testSuffixes": [
+				"spec"
+			]
+		}
+	},
+	"files": {
+		"jst.config.ts": "export default { files: { testSuffixes: ['spec'] } }\n",
+		"src/configs/loadPolicy.config.mjs": "export const suffixes = { testSuffixes: ['.test', '.spec'] }\n"
+	},
+	"expect": "fail",
+	"match": "files.testSuffixes"
+}

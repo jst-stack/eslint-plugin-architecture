@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0
+
+- Enforce architecture contracts: DTO, transport boundary, effect lifecycle, and entity invalidation rules with fixtures.
+- Add the `artifact`, `budgets`, `consistency`, `dead-code`, and `ssr-isolation` checks plus the `jst-lint` CLI commands.
+- Add documented build budgets and the exception-record schema.
+- Fail the fixture corpus and the consistency gate in CI.
+
 ## 0.1.2
 
 - Require Node.js 22.18.0 or newer, where type stripping for `.ts` ESLint configs is available.

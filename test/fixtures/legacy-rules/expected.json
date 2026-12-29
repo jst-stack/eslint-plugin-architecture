@@ -1,0 +1,92 @@
+[
+  {
+    "rule": "disable-directive",
+    "outcome": "error",
+    "filename": "src/shared/lib/value.lib.ts",
+    "input": "// eslint-disable-next-line jst/import-contract\nexport const value = 1"
+  },
+  {
+    "rule": "disable-directive",
+    "outcome": "allowed",
+    "filename": "src/shared/lib/value.lib.ts",
+    "input": "// eslint-disable-next-line no-console\nconsole.log(1)"
+  },
+  {
+    "rule": "file-contract",
+    "outcome": "error",
+    "filename": "src/shared/lib/BadName.ts",
+    "input": "export const value = 1"
+  },
+  {
+    "rule": "file-contract",
+    "outcome": "allowed",
+    "filename": "src/shared/lib/value.lib.ts",
+    "input": "export const value = 1"
+  },
+  {
+    "rule": "file-contract",
+    "outcome": "error",
+    "filename": "src/features/orders/ui/orders.entry.ts",
+    "input": "export const value = 1"
+  },
+  {
+    "rule": "file-contract",
+    "outcome": "allowed",
+    "filename": "src/features/orders/orders.entry.tsx",
+    "input": "export const value = 1"
+  },
+  {
+    "rule": "file-contract",
+    "outcome": "allowed",
+    "filename": "src/entities/order/model/order.invalidate.ts",
+    "input": "export const invalidate = () => {}"
+  },
+  {
+    "rule": "import-contract",
+    "outcome": "error",
+    "filename": "src/pages/home/home.page.ts",
+    "input": "import '@/app/value.lib'"
+  },
+  {
+    "rule": "import-contract",
+    "outcome": "allowed",
+    "filename": "src/features/checkout/checkout.entry.ts",
+    "input": "import '@/entities/order/order.public'"
+  },
+  {
+    "rule": "import-contract",
+    "outcome": "error",
+    "filename": "src/features/checkout/checkout.entry.ts",
+    "input": "import '@/entities/order/model/order.model'"
+  },
+  {
+    "rule": "import-contract",
+    "outcome": "error",
+    "filename": "src/features/checkout/checkout.entry.ts",
+    "input": "import client from '@/shared/api/http'"
+  },
+  {
+    "rule": "ui-contract",
+    "outcome": "error",
+    "filename": "src/features/orders/ui/orders.component.tsx",
+    "input": "import { useStore } from 'zustand'\nexport function Orders() { return null }"
+  },
+  {
+    "rule": "ui-contract",
+    "outcome": "allowed",
+    "filename": "src/features/orders/ui/orders.component.tsx",
+    "input": "export function Orders() { return null }"
+  },
+  {
+    "rule": "disable-directive",
+    "outcome": "error",
+    "filename": "src/shared/lib/value.lib.ts",
+    "input": "/* eslint-disable jst/import-contract */\nexport const value = 1"
+  },
+  {
+    "rule": "disable-directive",
+    "outcome": "error",
+    "filename": "src/shared/lib/value.lib.ts",
+    "input": "// eslint-disable-next-line jst/import-contract -- legacy\nexport const value = 1"
+  }
+]

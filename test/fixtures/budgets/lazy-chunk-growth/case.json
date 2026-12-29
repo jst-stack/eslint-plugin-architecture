@@ -1,0 +1,21 @@
+{
+	"check": "budgets",
+	"description": "A lazy route chunk that grows past its per-route limit fails.",
+	"policy": {
+		"performance": {
+			"budgets": {
+				"limits": {
+					"perRoute": {
+						"value": 10
+					}
+				}
+			}
+		}
+	},
+	"files": {
+		"build/client/assets/routes-home.js": "export const value = 'lazy-route-chunk-fixture'\n",
+		"build/client/.vite/manifest.json": "{\"src/routes/home.tsx\": {\"file\": \"assets/routes-home.js\"}}"
+	},
+	"expect": "fail",
+	"match": "route"
+}

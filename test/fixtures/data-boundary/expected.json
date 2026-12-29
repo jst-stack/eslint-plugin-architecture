@@ -1,0 +1,62 @@
+[
+  {
+    "rule": "transport-boundary",
+    "outcome": "error",
+    "filename": "src/entities/order/repository/order.repository.ts",
+    "input": "export async function load() {\n\tconst response = await fetch('/orders')\n\tconst payload = await response.json()\n\treturn payload\n}"
+  },
+  {
+    "rule": "transport-boundary",
+    "outcome": "allowed",
+    "filename": "src/entities/order/repository/order.repository.ts",
+    "input": "export async function load() {\n\tconst response = await fetch('/orders')\n\tconst payload = await response.json()\n\tconst parsed = schema.parse(payload)\n\treturn map(parsed)\n}"
+  },
+  {
+    "rule": "transport-boundary",
+    "outcome": "error",
+    "filename": "src/features/checkout/ui/checkout.component.tsx",
+    "input": "import type { OrderDto } from '@/entities/order/repository/order.dto'\nexport function Checkout() { return null }"
+  },
+  {
+    "rule": "transport-boundary",
+    "outcome": "error",
+    "filename": "src/entities/order/services/order.service.ts",
+    "input": "import type { OrderDto } from '../repository/order.dto'\nexport type OrderContract = OrderDto"
+  },
+  {
+    "rule": "dto-contract",
+    "outcome": "error",
+    "filename": "src/entities/order/repository/order.dto.ts",
+    "input": "export interface OrderDto { id: string }"
+  },
+  {
+    "rule": "dto-contract",
+    "outcome": "allowed",
+    "filename": "src/entities/order/repository/order.dto.ts",
+    "input": "export const orderSchema = schema({ id: schema.string() })"
+  },
+  {
+    "rule": "dto-contract",
+    "outcome": "error",
+    "filename": "src/entities/order/repository/order.dto.ts",
+    "input": "export const orderSchema = schema({ id: schema.string() })\nexport function run(value) {\n\tschema.parse(value)\n}"
+  },
+  {
+    "rule": "dto-contract",
+    "outcome": "error",
+    "filename": "src/shared/lib/order.mapper.ts",
+    "input": "export const toDomain = value => value"
+  },
+  {
+    "rule": "dto-contract",
+    "outcome": "allowed",
+    "filename": "src/entities/order/model/order.mapper.ts",
+    "input": "export const toDomain = value => value"
+  },
+  {
+    "rule": "transport-boundary",
+    "outcome": "error",
+    "filename": "src/entities/order/repository/order.repository.ts",
+    "input": "export async function load() {\n\tconst payload = await fetch('/orders')\n\tconst parsed = schema.parse(payload)\n\tconst model = map(parsed)\n\treturn payload\n}"
+  }
+]

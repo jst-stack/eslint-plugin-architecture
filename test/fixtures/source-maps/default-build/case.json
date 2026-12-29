@@ -1,0 +1,8 @@
+{
+	"check": "artifact",
+	"description": "Default build emits no source maps and the artifact scan passes.",
+	"files": {
+		"build/client/assets/app.js": "export const value = 1\n"
+	},
+	"expect": "pass"
+}

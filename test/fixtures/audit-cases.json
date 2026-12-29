@@ -1,0 +1,81 @@
+{
+	"description": "The 14 audit cases and where each one is covered.",
+	"cases": [
+		{
+			"id": "object-url-without-cleanup",
+			"family": "effects",
+			"rule": "effect-lifecycle",
+			"outcome": "error"
+		},
+		{
+			"id": "object-url-with-cleanup",
+			"family": "effects",
+			"rule": "effect-lifecycle",
+			"outcome": "allowed"
+		},
+		{
+			"id": "direct-http-in-feature",
+			"family": "feature-entry",
+			"rule": "import-contract",
+			"outcome": "error"
+		},
+		{
+			"id": "direct-cache-invalidation",
+			"family": "feature-entry",
+			"rule": "import-contract",
+			"outcome": "error"
+		},
+		{
+			"id": "dto-without-schema",
+			"family": "data-boundary",
+			"rule": "dto-contract",
+			"outcome": "error"
+		},
+		{
+			"id": "dto-without-mapper",
+			"family": "data-boundary",
+			"rule": "transport-boundary",
+			"outcome": "error"
+		},
+		{
+			"id": "custom-dialog",
+			"external": "eslint-plugin-quality/test/fixtures/accessibility/expected.json"
+		},
+		{
+			"id": "source-maps-in-artifact",
+			"family": "source-maps",
+			"scenario": "artifact-with-map"
+		},
+		{
+			"id": "stale-budget",
+			"family": "budgets",
+			"scenario": "pre-existing-overage"
+		},
+		{
+			"id": "unused-generated-slice",
+			"family": "dead-code",
+			"scenario": "unwired-slice"
+		},
+		{
+			"id": "ssr-singleton",
+			"family": "ssr",
+			"scenario": "shared-container"
+		},
+		{
+			"id": "global-suppression",
+			"family": "legacy-rules",
+			"rule": "disable-directive",
+			"outcome": "error"
+		},
+		{
+			"id": "discarded-mapper-result",
+			"family": "data-boundary",
+			"rule": "transport-boundary",
+			"outcome": "error"
+		},
+		{
+			"id": "skipped-e2e",
+			"external": "create-jst/test/e2e-gate.test.mjs"
+		}
+	]
+}

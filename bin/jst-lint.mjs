@@ -2,7 +2,10 @@
 import console from 'node:console'
 import process from 'node:process'
 import { checkArchitecture } from '../src/checks/architecture.check.mjs'
+import { checkDeployArtifact } from '../src/checks/artifact.check.mjs'
 import { checkBuildBudgets } from '../src/checks/budgets.check.mjs'
+import { checkConsistency } from '../src/checks/consistency.check.mjs'
+import { checkSsrIsolation } from '../src/checks/ssrIsolation.check.mjs'
 import { checkStyles } from '../src/checks/styles.check.mjs'
 import { loadPolicy } from '../src/configs/loadPolicy.config.mjs'
 import { DiagnosticError } from '../src/diagnostics/diagnostic.model.mjs'
@@ -10,7 +13,10 @@ import { renderDiagnostics } from '../src/diagnostics/diagnostic.renderer.mjs'
 
 const checks = {
 	architecture: checkArchitecture,
+	artifact: checkDeployArtifact,
 	budgets: checkBuildBudgets,
+	consistency: checkConsistency,
+	ssr: checkSsrIsolation,
 	styles: checkStyles,
 }
 const [name, ...options] = process.argv.slice(2)
@@ -20,7 +26,7 @@ const formatOption = options.find(option => option.startsWith('--format='))?.sli
 
 try {
 	if (!checks[name] || !['pretty', 'json'].includes(formatOption)) {
-		throw new Error('Usage: jst-architecture <architecture|budgets|styles> [--format <pretty|json>]')
+		throw new Error('Usage: jst-architecture <architecture|artifact|budgets|consistency|ssr|styles> [--format <pretty|json>]')
 	}
 	const policy = await loadPolicy(process.cwd())
 	await checks[name](process.cwd(), policy)

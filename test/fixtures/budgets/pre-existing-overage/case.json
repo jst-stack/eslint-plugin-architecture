@@ -1,0 +1,22 @@
+{
+	"check": "budgets",
+	"description": "A committed baseline records the previous measurement and never permits an overage.",
+	"policy": {
+		"performance": {
+			"budgets": {
+				"baselineFile": ".jst/budgets.baseline.json",
+				"limits": {
+					"initialJs": {
+						"value": 10
+					}
+				}
+			}
+		}
+	},
+	"files": {
+		"build/client/assets/app.js": "export const value = 'baseline-never-waives'\n",
+		".jst/budgets.baseline.json": "{\"initialJs\": 1, \"initialCss\": 1, \"total\": 2}"
+	},
+	"expect": "fail",
+	"match": "JavaScript gzip budget exceeded"
+}

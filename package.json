@@ -1,6 +1,6 @@
 {
 	"name": "@jst-stack/eslint-plugin-architecture",
-	"version": "0.1.2",
+	"version": "1.0.0",
 	"description": "Policy-driven architecture boundaries for JST and modular TypeScript applications.",
 	"type": "module",
 	"license": "MIT",
@@ -32,6 +32,8 @@
 		"audit:development": "node scripts/audit-development.mjs --production-level=moderate",
 		"audit:development:sync": "node scripts/sync-development-advisories.mjs --write --production-level=moderate",
 		"test": "node --test",
+		"test:fixtures": "node --test test/fixtures.test.mjs",
+		"check:policy": "node bin/jst-lint.mjs consistency",
 		"benchmark": "node scripts/run-benchmarks.mjs",
 		"benchmark:verify": "node scripts/run-benchmarks.mjs --verify-baseline",
 		"benchmark:update": "node scripts/run-benchmarks.mjs --write-baseline",
@@ -49,7 +51,7 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
-		"@jst-stack/eslint-plugin-quality": "^0.2.1",
+		"@jst-stack/eslint-plugin-quality": "^1.0.0",
 		"@typescript-eslint/parser": "^8.71.2",
 		"eslint": "^10.10.0"
 	},

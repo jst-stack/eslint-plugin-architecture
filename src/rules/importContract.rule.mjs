@@ -11,6 +11,7 @@ export const importContract = {
 			url: 'https://github.com/jst-stack/eslint-plugin-architecture/blob/main/docs/rules/import-contract.md',
 		},
 		messages: {
+			featureEntry: 'A feature entry cannot import {{name}}. Inject the client or cache from the composition root and keep the slice transport-agnostic.',
 			layer: '{{source}} cannot depend on {{target}}. Dependencies point app → pages → modules → widgets → features → entities → shared.',
 			publicApi: 'Import {{layer}}/{{slice}} through its {{slice}}{{suffix}} public API instead of deep-importing private implementation.',
 			serviceLocator: 'useService is restricted to app/pages composition roots. Inject a narrow dependency into lower layers.',
@@ -31,6 +32,7 @@ export const importContract = {
 		if (!source) {
 			return {}
 		}
+		const isFeatureEntry = policy.featureEntrySuffixes.some(suffix => sourcePath.endsWith(suffix)) && sourcePath.startsWith('src/features/')
 		return {
 			ExportAllDeclaration(node) {
 				validateImport(context, node, { policy, source, sourceIsTest, sourcePath })
@@ -40,6 +42,9 @@ export const importContract = {
 			},
 			ImportDeclaration(node) {
 				validateServiceLocator(context, node, source, policy)
+				if (isFeatureEntry) {
+					validateFeatureEntry(context, node, { file: context.filename, policy })
+				}
 				validateImport(context, node, { policy, source, sourceIsTest, sourcePath })
 			},
 			ImportExpression(node) {
@@ -47,6 +52,22 @@ export const importContract = {
 			},
 		}
 	},
+}
+
+function validateFeatureEntry(context, node, options) {
+	const specifier = node.source?.value
+	if (typeof specifier !== 'string') {
+		return
+	}
+	const forbidden = options.policy.featureEntryForbidden.some(pattern => specifier === pattern || specifier.startsWith(pattern + '/'))
+	if (!forbidden) {
+		return
+	}
+	const active = options.policy.exceptions.filter(exception => exception.rule === 'contracts.feature-entry' && exception.file === options.file)
+	if (active.length > 0) {
+		return
+	}
+	context.report({ data: { name: specifier }, messageId: 'featureEntry', node })
 }
 
 function validateServiceLocator(context, node, source, policy) {
@@ -138,6 +159,9 @@ function createImportPolicy(overrides) {
 	const imports = policy.imports
 	return {
 		...imports,
+		exceptions: policy.exceptions,
+		featureEntryForbidden: policy.contracts.featureEntry.forbiddenModules,
+		featureEntrySuffixes: policy.files.entrySuffixes,
 		allowedTargets: Object.fromEntries(Object.entries(imports.layers).map(([layer, targets]) => [layer, new Set(targets)])),
 		layers: Object.keys(imports.layers),
 		serviceLocatorOwners: new Set(policy.architecture.serviceLocatorOwners),

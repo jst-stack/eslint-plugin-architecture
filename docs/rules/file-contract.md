@@ -10,3 +10,5 @@ invalid: src/entities/order/ui/order.service.ts
 ```
 
 Configure roles, directories, framework files, and test suffixes under `files` in `jst.config.ts`.
+
+`invalidate` is a registered role (directory `model`), so entity invalidation contracts named `<name>.invalidate.ts` pass without an exception; see [entity-invalidation.md](./entity-invalidation.md).

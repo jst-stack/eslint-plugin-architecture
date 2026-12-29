@@ -1,0 +1,10 @@
+{
+	"check": "budgets",
+	"description": "Duplicate dependency versions in the lockfile are reported.",
+	"files": {
+		"build/client/assets/app.js": "export const value = 1\n",
+		"package-lock.json": "{\"packages\": {\"node_modules/lodash\": {\"version\": \"4.17.20\"}, \"node_modules/left-pad/node_modules/lodash\": {\"version\": \"4.17.21\"}}}"
+	},
+	"expect": "fail",
+	"match": "multiple versions"
+}

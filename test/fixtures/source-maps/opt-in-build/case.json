@@ -1,0 +1,18 @@
+{
+	"check": "artifact",
+	"description": "An explicit JST_SOURCEMAP=1 opt-in with defaultEnabled true permits maps.",
+	"policy": {
+		"sourceMaps": {
+			"defaultEnabled": true,
+			"optInEnv": "JST_SOURCEMAP"
+		}
+	},
+	"env": {
+		"JST_SOURCEMAP": "1"
+	},
+	"files": {
+		"build/client/assets/app.js": "export const value = 1\n",
+		"build/client/assets/app.js.map": "{}"
+	},
+	"expect": "pass"
+}

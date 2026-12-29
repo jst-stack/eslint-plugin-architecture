@@ -5,7 +5,7 @@ import jst from './src/index.mjs'
 export default [
 	{ ignores: ['**/*.d.ts'] },
 	js.configs.recommended,
-	...quality.createRulesConfig({ limits: { maxLineLength: 160 } }),
+	...quality.configs.core({ limits: { maxLineLength: 160 } }),
 	{
 		files: ['**/*.{js,mjs}'],
 		languageOptions: { ecmaVersion: 'latest', sourceType: 'module' },

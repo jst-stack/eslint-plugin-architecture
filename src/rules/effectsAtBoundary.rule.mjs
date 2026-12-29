@@ -18,7 +18,7 @@ export const effectsAtBoundary = {
 	create(context) {
 		const policy = createEffectPolicy(context.options[0])
 		const path = getProjectPath(context.filename)
-		if (isEffectBoundary(path)) {
+		if (isEffectBoundary(path, policy)) {
 			return {}
 		}
 		const report = (node, effect) => context.report({ data: { effect }, messageId: 'effect', node })
@@ -26,11 +26,10 @@ export const effectsAtBoundary = {
 
 		return {
 			CallExpression(node) {
-				if (node.callee.type === 'Identifier' && node.callee.name === 'fetch' && isGlobal(node.callee)) {
-					report(node, 'fetch')
-				}
-				if (isMember(node.callee, 'navigator', 'sendBeacon') && isGlobal(node.callee.object)) {
-					report(node, 'navigator.sendBeacon')
+				for (const entry of policy.calls) {
+					if (matchesCall(node, entry) && isUnshadowed(context, node.callee.type === 'MemberExpression' ? node.callee.object : node.callee)) {
+						report(node, entry.name)
+					}
 				}
 			},
 			ImportExpression(node) {
@@ -40,20 +39,10 @@ export const effectsAtBoundary = {
 				reportEffectPackage(node, node.source.value, report, policy)
 			},
 			MemberExpression(node) {
-				if (node.object.type === 'Identifier' && policy.globals.has(node.object.name) && isGlobal(node.object)) {
-					report(node, node.object.name)
-				}
-				if (
-					node.object.type === 'Identifier' &&
-					['globalThis', 'window'].includes(node.object.name) &&
-					isGlobal(node.object) &&
-					node.property.type === 'Identifier' &&
-					policy.globals.has(node.property.name)
-				) {
-					report(node, node.property.name)
-				}
-				if (isMember(node, 'document', 'cookie') && isGlobal(node.object)) {
-					report(node, 'document.cookie')
+				for (const entry of policy.members) {
+					if (matchesMember(node, entry) && isGlobal(node.object)) {
+						report(node, entry.name)
+					}
 				}
 			},
 			NewExpression(node) {
@@ -65,18 +54,52 @@ export const effectsAtBoundary = {
 	},
 }
 
-function isEffectBoundary(path) {
-	return /^src\/entities\/[^/]+\/repository\//u.test(path) || /^src\/shared\/.+\.(?:adapter|gateway|persister|repository)\.[jt]s$/u.test(path)
+function matchesCall(node, entry) {
+	const callee = node.callee
+	if (entry.kind === 'global') {
+		return callee.type === 'Identifier' && callee.name === entry.name
+	}
+	if (entry.kind === 'method') {
+		if (entry.object === 'target') {
+			return callee.type === 'MemberExpression' && callee.property.type === 'Identifier' && callee.property.name === entry.name
+		}
+		return (
+			callee.type === 'MemberExpression' &&
+			callee.object.type === 'Identifier' &&
+			callee.object.name === entry.object &&
+			callee.property.type === 'Identifier' &&
+			callee.property.name === entry.acquisition
+		)
+	}
+	return false
 }
 
-function isMember(node, object, property) {
-	return (
-		node.type === 'MemberExpression' &&
-		node.object.type === 'Identifier' &&
-		node.object.name === object &&
-		node.property.type === 'Identifier' &&
-		node.property.name === property
-	)
+function matchesMember(node, entry) {
+	if (node.object.type !== 'Identifier') {
+		return false
+	}
+	if (entry.kind === 'global' && entry.name === node.object.name) {
+		return true
+	}
+	if (entry.kind === 'global' && entry.name.includes('.')) {
+		const [object, property] = entry.name.split('.')
+		return node.object.name === object && node.property.type === 'Identifier' && node.property.name === property
+	}
+	if (entry.kind === 'method' && entry.object === node.object.name && node.property.type === 'Identifier') {
+		return entry.acquisition === node.property.name || entry.release === node.property.name
+	}
+	return false
+}
+
+function isEffectBoundary(path, policy) {
+	if (policy.compositionRoot.has(path)) {
+		return true
+	}
+	if (/^src\/entities\/[^/]+\/repository\//u.test(path) || /^src\/shared\/.+\.(?:adapter|gateway|persister|repository)\.[jt]s$/u.test(path)) {
+		return true
+	}
+	const role = path.split('.').at(-2)
+	return role !== undefined && policy.allowedRoles.has(role)
 }
 
 function reportEffectPackage(node, name, report, policy) {
@@ -86,6 +109,9 @@ function reportEffectPackage(node, name, report, policy) {
 }
 
 function isUnshadowed(context, node) {
+	if (!node || node.type !== 'Identifier') {
+		return true
+	}
 	let scope = context.sourceCode.getScope(node)
 	while (scope) {
 		const variable = scope.set.get(node.name)
@@ -98,10 +124,21 @@ function isUnshadowed(context, node) {
 }
 
 function createEffectPolicy(overrides) {
-	const effects = createPolicy(overrides ? { effects: overrides } : {}).effects
+	const policy = createPolicy(overrides ? { effects: overrides } : {})
+	const effects = policy.effects
+	const allowedRoles = new Set()
+	for (const entry of effects.catalog) {
+		for (const role of entry.allowedRoles) {
+			allowedRoles.add(role)
+		}
+	}
 	return {
-		...effects,
+		allowedRoles,
+		calls: effects.catalog.filter((entry) => entry.kind === 'global' || entry.kind === 'method'),
+		compositionRoot: new Set(policy.compositionRoot.files),
 		constructors: new Set(effects.constructors),
-		globals: new Set(effects.globals),
+		members: effects.catalog.filter((entry) => entry.kind === 'global' || entry.kind === 'method'),
+		packages: effects.packages,
 	}
 }
+

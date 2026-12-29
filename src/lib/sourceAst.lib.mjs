@@ -88,3 +88,13 @@ function visit(value, callback) {
 		}
 	}
 }
+
+export function childValues(node) {
+	const values = []
+	for (const [key, value] of Object.entries(node)) {
+		if (key !== 'parent') {
+			values.push(value)
+		}
+	}
+	return values
+}
