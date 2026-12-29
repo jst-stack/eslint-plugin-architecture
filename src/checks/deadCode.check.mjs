@@ -1,5 +1,5 @@
 import { readdir, readFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
+import { relative, resolve, sep } from 'node:path'
 import { DiagnosticError, diagnostic } from '../diagnostics/diagnostic.model.mjs'
 
 const SOURCE_EXTENSIONS = /\.(?:ts|tsx|js|jsx|mjs)$/u
@@ -38,7 +38,7 @@ async function buildGraph(root, files) {
 	const graph = new Map()
 	for (const file of files) {
 		const text = await readFile(file, 'utf8')
-		graph.set(file.slice(root.length + 1), {
+		graph.set(relative(root, file).split(sep).join('/'), {
 			imported: [...text.matchAll(IMPORT_PATTERN)].map(match => match.groups.source),
 			exports: [...text.matchAll(EXPORT_PATTERN)].map(match => match.groups.name),
 			standalone: STANDALONE_PATTERN.test(text),

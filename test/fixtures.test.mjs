@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert'
 import { readdir, readFile } from 'node:fs/promises'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, resolve, sep } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { Linter } from 'eslint'
@@ -130,7 +130,7 @@ async function collectScenarios(root, base = root) {
 async function readScenario(path, root) {
 	try {
 		const entry = JSON.parse(await readFile(join(path, 'case.json'), 'utf8'))
-		return { entry, path: path.slice(root.length + 1) }
+		return { entry, path: path.slice(root.length + 1).split(sep).join('/') }
 	}
 	catch (error) {
 		if (error.code !== 'ENOENT') {
