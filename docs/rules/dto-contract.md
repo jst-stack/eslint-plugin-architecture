@@ -1,15 +1,12 @@
-# `jst/dto-contract`
+<!-- docs:generated:package-rule-projection -->
+# architecture/dto-contract
 
-Requires every transport DTO under a `dto` file role to carry a schema and a mapper to the domain type.
+Require a schema for every transport shape and a mapper in the slice model layer.
 
-```ts
-// valid: schema declared alongside the DTO
-// src/entities/order/repository/order.dto.ts
-export const orderSchema = schema({ id: schema.string() })
+- Identifier: architecture/dto-contract
+- Prohibition: A transport shape without an exported runtime schema, or a mapper outside the slice model directory.
+- Repair command: npm run lint:architecture
+- Canonical entry: https://github.com/jst-stack/jst/blob/main/docs/reference/architecture-rules.md#architecturedto-contract
+- Owning package: @jst-stack/eslint-plugin-architecture
 
-// invalid: DTO without a schema
-// src/entities/order/repository/order.dto.ts
-export interface OrderDto { id: string }
-```
-
-Configure the DTO roles and mapper suffixes under `contracts.dataBoundary` in `jst.config.ts`.
+This page is generated from js-template/docs/reference/rules.catalog.json. Edit the catalog and run npm run docs:generate in the template repository.

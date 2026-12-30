@@ -1,19 +1,12 @@
-# `jst/transport-boundary`
+<!-- docs:generated:package-rule-projection -->
+# architecture/transport-boundary
 
-Keeps raw transport payloads inside repository adapters and requires them to pass through a mapper before leaving the adapter.
+Keep transport shapes at the repository boundary and return the mapper result.
 
-```ts
-// valid: payload mapped
-export async function load() {
-	const payload = await fetch('/orders')
-	return map(payload)
-}
+- Identifier: architecture/transport-boundary
+- Prohibition: A transport shape reaching UI or service code, a repository returning the raw payload, or a payload entering without schema validation.
+- Repair command: npm run lint:architecture
+- Canonical entry: https://github.com/jst-stack/jst/blob/main/docs/reference/architecture-rules.md#architecturetransport-boundary
+- Owning package: @jst-stack/eslint-plugin-architecture
 
-// invalid: raw payload returned
-export async function load() {
-	const payload = await fetch('/orders')
-	return payload
-}
-```
-
-Configure mapper names and allowed roles under `contracts.dataBoundary` in `jst.config.ts`.
+This page is generated from js-template/docs/reference/rules.catalog.json. Edit the catalog and run npm run docs:generate in the template repository.

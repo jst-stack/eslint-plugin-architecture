@@ -13,6 +13,7 @@
 			"import": "./src/index.mjs"
 		},
 		"./cli": "./bin/jst-lint.mjs",
+		"./diagnostics": "./src/diagnostics/diagnostic.model.mjs",
 		"./package.json": "./package.json",
 		"./schema": "./schema/jst-policy.schema.json"
 	},
