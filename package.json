@@ -1,6 +1,6 @@
 {
 	"name": "@jst-stack/eslint-plugin-architecture",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"description": "Policy-driven architecture boundaries for JST and modular TypeScript applications.",
 	"type": "module",
 	"license": "MIT",
@@ -13,6 +13,7 @@
 			"import": "./src/index.mjs"
 		},
 		"./cli": "./bin/jst-lint.mjs",
+		"./diagnostics": "./src/diagnostics/diagnostic.model.mjs",
 		"./package.json": "./package.json",
 		"./schema": "./schema/jst-policy.schema.json"
 	},

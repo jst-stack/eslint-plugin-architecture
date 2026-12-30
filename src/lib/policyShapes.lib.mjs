@@ -32,6 +32,12 @@ export function validateContracts(contracts) {
 	if (typeof contracts.suppressions.file !== 'string' || !contracts.suppressions.file.trim()) {
 		throw new TypeError('contracts.suppressions.file must be a non-empty string.')
 	}
+	if (typeof contracts.dataBoundary.schemaImport !== 'string' || !contracts.dataBoundary.schemaImport.trim()) {
+		throw new TypeError('contracts.dataBoundary.schemaImport must be a non-empty string.')
+	}
+	if (typeof contracts.dataBoundary.mapperSuffix !== 'string' || !contracts.dataBoundary.mapperSuffix.trim()) {
+		throw new TypeError('contracts.dataBoundary.mapperSuffix must be a non-empty string.')
+	}
 }
 
 const E2E_COMMITTED = { maxSkipRatio: 0.1, minExecutedSmoke: 5 }

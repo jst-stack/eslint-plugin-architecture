@@ -1,22 +1,12 @@
-# `jst/effect-lifecycle`
+<!-- docs:generated:package-rule-projection -->
+# architecture/effect-lifecycle
 
-Requires every effect paired with a release call (object URLs, subscriptions, timers, listeners) to be released on every exit path.
+Require every acquired browser resource to be released on every exit path.
 
-```ts
-// valid: released in finally
-export function open() {
-	const url = URL.createObjectURL(new Blob())
-	try {
-		return url
-	} finally {
-		URL.revokeObjectURL(url)
-	}
-}
+- Identifier: architecture/effect-lifecycle
+- Prohibition: An acquired resource whose release is missing, conditional or unrelated to the acquisition.
+- Repair command: npm run lint:architecture
+- Canonical entry: https://github.com/jst-stack/jst/blob/main/docs/reference/architecture-rules.md#architectureeffect-lifecycle
+- Owning package: @jst-stack/eslint-plugin-architecture
 
-// invalid: never released
-export function open() {
-	return URL.createObjectURL(new Blob())
-}
-```
-
-Paired constructors and releases are declared in `src/lib/effectCatalog.lib.mjs` and may be overridden through `effects` in `jst.config.ts`.
+This page is generated from js-template/docs/reference/rules.catalog.json. Edit the catalog and run npm run docs:generate in the template repository.

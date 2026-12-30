@@ -1,15 +1,12 @@
-# `jst/ui-contract`
+<!-- docs:generated:package-rule-projection -->
+# architecture/ui-contract
 
-Keeps `*.component.tsx` modules independent from state managers and orchestration dependencies.
+Keep view modules independent from orchestration dependencies.
 
-```tsx
-// valid
-export function OrderList({ items, onSelect }: OrderListProps) {
-  return items.map(item => <button onClick={() => onSelect(item.id)}>{item.name}</button>)
-}
+- Identifier: architecture/ui-contract
+- Prohibition: A view module importing a state package or an orchestration module.
+- Repair command: npm run lint:architecture
+- Canonical entry: https://github.com/jst-stack/jst/blob/main/docs/reference/architecture-rules.md#architectureui-contract
+- Owning package: @jst-stack/eslint-plugin-architecture
 
-// invalid: observe state in an entry and pass plain props
-import { atom } from '@reatom/core'
-```
-
-Configure state packages and forbidden import patterns under `ui` in `jst.config.ts`. Generic component maintainability belongs to `@jst-stack/eslint-plugin-quality`.
+This page is generated from js-template/docs/reference/rules.catalog.json. Edit the catalog and run npm run docs:generate in the template repository.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Publish the `./diagnostics` export so documentation tooling reads the diagnostic catalogue from the package entry point instead of an internal module path.
+- Validate `contracts.dataBoundary.schemaImport` and `contracts.dataBoundary.mapperSuffix` in the policy shape.
+
 ## 1.0.0
 
 - Enforce architecture contracts: DTO, transport boundary, effect lifecycle, and entity invalidation rules with fixtures.

@@ -2,8 +2,6 @@
 
 Policy-driven architecture boundaries for JST and modular TypeScript applications.
 
-This package enforces dependency direction, slice isolation, public APIs, file roles, effect boundaries, DI ownership, workspace contracts, style ownership, and build budgets. It does not own generic TypeScript or React code-quality rules.
-
 ## Install
 
 ```bash
@@ -28,28 +26,24 @@ Run project-wide contracts separately:
 npx jst-architecture architecture styles budgets
 ```
 
-## Add code-quality rules
+## Supported versions
 
-Install the independent quality package when the project also needs TypeScript, React, complexity, size, and readability checks:
+- Node.js `>=22.18.0`
+- ESLint `^9.5.0 || ^10.0.0`
 
-```bash
-npm install --save-dev typescript @jst-stack/eslint-plugin-quality
-```
+## Exported API
 
-```js
-import architecture from '@jst-stack/eslint-plugin-architecture'
-import quality from '@jst-stack/eslint-plugin-quality'
+| Export | Shape |
+| --- | --- |
+| `.` | default plugin with `configs.recommended`, `createConfig(policy)`, `defaultPolicy`, `meta`, `rules`; named `defineArchitecture` |
+| `./cli` | the `jst-architecture` binary |
+| `./diagnostics` | frozen `diagnosticCodes` list |
+| `./schema` | `schema/jst-policy.schema.json` |
 
-export default [
-	...quality.configs.recommended,
-	...architecture.configs.recommended,
-]
-```
+## Documentation
 
-If an existing preset already owns TypeScript and React correctness, replace `quality.configs.recommended` with `quality.createRulesConfig()`. Existing JST projects may continue using the combined [`@jst-stack/eslint-plugin`](https://github.com/jst-stack/eslint-plugin) during migration.
-
-## Policy
-
-The default policy models `app → pages → modules → widgets → features → entities → shared`. Every convention is overrideable through one runtime-validated object. Unknown keys, invalid layers, expired exceptions, and inconsistent combinations fail before linting starts.
-
-The package never decides whether a product should adopt JST. Once a project supplies a policy, it enforces that policy consistently in editors and CI.
+- [Architecture rules](https://github.com/jst-stack/jst/blob/main/docs/reference/architecture-rules.md)
+- [Configuration reference](https://github.com/jst-stack/jst/blob/main/docs/reference/configuration.md)
+- [Example policy](https://github.com/jst-stack/jst/blob/main/docs/reference/example-policy.md)
+- [Command surfaces](https://github.com/jst-stack/jst/blob/main/docs/reference/cli-modes.md)
+- [Diagnostics index](https://github.com/jst-stack/jst/blob/main/docs/reference/diagnostics.md)

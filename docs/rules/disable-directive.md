@@ -1,14 +1,12 @@
-# `jst/disable-directive`
+<!-- docs:generated:package-rule-projection -->
+# architecture/disable-directive
 
-Rejects inline architecture suppressions. Generic suppression explanations belong to `@jst-stack/eslint-plugin-quality`.
+Require reviewed policy exceptions instead of inline JST rule disables.
 
-```ts
-// valid
-// eslint-disable-next-line no-console -- required CLI output
-console.log(message)
+- Identifier: architecture/disable-directive
+- Prohibition: An inline jst/... disable comment.
+- Repair command: npm run lint:architecture
+- Canonical entry: https://github.com/jst-stack/jst/blob/main/docs/reference/architecture-rules.md#architecturedisable-directive
+- Owning package: @jst-stack/eslint-plugin-architecture
 
-// invalid: use a reviewed jst.config.ts exception
-// eslint-disable-next-line jst/import-contract
-```
-
-Project exceptions require `files`, `rules`, and `reason`; `owner` and `expires` are optional.
+This page is generated from js-template/docs/reference/rules.catalog.json. Edit the catalog and run npm run docs:generate in the template repository.
